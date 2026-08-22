@@ -16,9 +16,8 @@ export const Toggle = () => {
     if (!mounted) {
         return <button type="button" className="opacity-0">Toggle Theme</button>
     }
-
     return (
-        <div className="flex rounded-full border border-neutral-800 p-1 dark:border-neutral-200">
+        <div className="fixed z-10 top-2 right-2 flex-col w-fit rounded-full p-1 bg-[#142948]/30 dark:bg-[#4b4c4e]/60 shadow-[0_0_3px_rgba(0,0,0,0.3)]">
             <div className="relative">
                 <button
                     type="button"
@@ -26,7 +25,7 @@ export const Toggle = () => {
                     aria-label="Light mode"
                     className="relative z-10 flex size-6 items-center justify-center rounded-full"
                 >
-                    <MdLightMode />
+                    <MdLightMode className="text-neutral-500"/>
                 </button>
 
                 {resolvedTheme === "light" && (
@@ -44,13 +43,13 @@ export const Toggle = () => {
                     aria-label="Dark mode"
                     className="relative z-10 flex size-6 items-center justify-center rounded-full"
                 >
-                    <MdDarkMode />
+                    <MdDarkMode className="text-neutral-500"/>
                 </button>
 
                 {resolvedTheme === "dark" && (
                     <motion.span
                         layoutId="theme-toggle"
-                        className="absolute inset-0 z-0 rounded-full bg-neutral-100"
+                        className="absolute inset-0 z-0 rounded-full bg-neutral-300"
                     />
                 )}
             </div>
