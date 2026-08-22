@@ -15,6 +15,6 @@ pub struct Multisig {
     pub amount: Option<u64>,
     pub transfer_to: Option<Pubkey>,
     pub bump: u64,
-    pub current_transaction_id: Option<u64>
+    pub current_txn: Option<u64>
 }
 

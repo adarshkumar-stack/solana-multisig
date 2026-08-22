@@ -1,0 +1,46 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id                        Int           @id @default(autoincrement())
+  name                      String
+  email                     String        @unique
+  password                  String
+  pubkey                    String        @unique
+  multisig_member_list      Multisig[]    @relation("MultisigMember")
+  multisig_created_list     Multisig[]    @relation("MultisigCreated")
+  txn_init                  Transaction[] @relation("TransactionsInitiated")
+  txn_sign                  Transaction[] @relation("TransactionSigned")
+}
+
+model Multisig {
+  id            Int           @id @default(autoincrement())
+  created_by_id Int
+  created_by    User          @relation("MultisigCreated",fields: [created_by_id], references: [id])
+  signers       User[]        @relation("MultisigMember")
+  transactions  Transaction[] @relation("TransactionCreated")
+  created_at    DateTime      @default(now())
+  multisig_key  String
+}
+
+model Transaction {
+  id              Int       @id @default(autoincrement())
+  multisig_id     Int
+  multisig        Multisig @relation("TransactionCreated", fields: [multisig_id], references: [id])
+  txn_time        DateTime  @default(now())
+  signers         User[]    @relation("TransactionSigned")   
+  initiated_by_id Int
+  initiated_by    User      @relation("TransactionsInitiated",fields: [initiated_by_id], references: [id])
+  amount          Int
+}

@@ -46,6 +46,7 @@ pub struct InitiateTransaction<'info> {
 #[derive(Accounts)]
 #[instruction(uuid: u64)]
 pub struct SignTransaction<'info> {
+    #[account(mut)]
     pub signer: Signer<'info>,
     #[account(
         mut,
