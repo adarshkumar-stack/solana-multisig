@@ -37,10 +37,15 @@ model Multisig {
 model Transaction {
   id              Int       @id @default(autoincrement())
   multisig_id     Int
-  multisig        Multisig @relation("TransactionCreated", fields: [multisig_id], references: [id])
+  multisig        Multisig  @relation("TransactionCreated", fields: [multisig_id], references: [id])
   txn_time        DateTime  @default(now())
   signers         User[]    @relation("TransactionSigned")   
   initiated_by_id Int
   initiated_by    User      @relation("TransactionsInitiated",fields: [initiated_by_id], references: [id])
   amount          Int
+}
+
+model Nonce {
+  id             Int        @id         @default(autoincrement())
+  nonce          String     @unique
 }

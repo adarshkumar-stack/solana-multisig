@@ -2,9 +2,12 @@
 
 import { useState } from "react"
 import { motion, AnimatePresence } from "framer-motion"
+import { FaCheckCircle } from "react-icons/fa"
 
 export const LoginForm = () => {
     const [isLogin, setIsLogin] = useState(true)
+    const [nonce, setNonce] = useState<string| null>(null)
+    const [generating, setGenerating] = useState(false)
 
     return (
         <div className="w-80 p-4 bg-neutral-100/80 dark:bg-neutral-900/80 backdrop-blur-md rounded-3xl border border-neutral-200 dark:border-neutral-800 shadow-xl transition-all">
@@ -46,13 +49,14 @@ export const LoginForm = () => {
                 <AnimatePresence mode="popLayout" initial={false}>
                     {!isLogin && (
                         <motion.div
-                        key="name-field"
-                        initial={{ opacity: 0, height: 0, y: -10 }}
-                        animate={{ opacity: 1, height: "auto", y: 0 }}
-                        exit={{ opacity: 0, height: 0, y: -10 }}
-                        transition={{ duration: 0.2 }}
-                        >
-                        <NameInput />
+                            key="name-field"
+                            initial={{ opacity: 0, height: 0, y: -10 }}
+                            animate={{ opacity: 1, height: "auto", y: 0 }}
+                            exit={{ opacity: 0, height: 0, y: -10 }}
+                            transition={{ duration: 0.2 }}
+                            >
+                            <NonceInput nonce={nonce} generating={generating} setGenerating={setGenerating} setNonce={setNonce}></NonceInput>
+                            <NameInput />
                         </motion.div>
                     )}
                 </AnimatePresence>
@@ -112,3 +116,46 @@ const PasswordInput = () => {
         />
         </div>
     )}
+
+const NonceInput = ({nonce, generating, setNonce, setGenerating}: {
+    nonce: string | null, 
+    generating: boolean,
+    setGenerating: any,
+    setNonce: any
+}) => {
+    const generateNonce = async () => {
+        if (generating) return
+        setGenerating(true)
+        try {
+            const response = await fetch(process.env.BACKEND_URL!)
+            if (!response.ok) 
+        } catch {
+            
+        } finally {
+            setGenerating(false)
+        }
+    }
+    return(
+        <div>
+            <div className="w-full">
+                <button 
+                    onClick={generateNonce}
+                    className="w-full mb-4 py-3 rounded-xl text-xs text-neutral-50 bg-linear-to-r from-red-400/70 from-70% to-amber-600/70">
+                    {generating === true? "Generating..." : "Generate Nonce"}
+                </button>
+                {}
+            </div>
+        </div>
+    )
+}
+
+const generatedNonce = () => {
+    return (
+        <div className="fixed top-2 w-fit mx-auto p-1 rounded-sm border border-green-600 bg-green-300/30">
+            <FaCheckCircle className="pr-1 text-green-600"></FaCheckCircle>
+            <span className="text-xs text-green-600">
+                Nonce generated successfully
+            </span>
+        </div>
+    )
+}
